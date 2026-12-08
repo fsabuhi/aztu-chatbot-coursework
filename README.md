@@ -42,24 +42,33 @@ Every LLM call (prompt, tool calls, answer) is logged to `logs/llm_calls.jsonl`.
 The baseline and the agent use the same `MODEL`, with `temperature=0`. The default agent runs with the injection defense on.
 
 ## Evaluation set
-> ⚠️ `eval/data/eval.jsonl` currently contains only 5 seed examples. **A team member writes the remaining 35+ by hand from the documents, WITHOUT looking at model outputs, following `eval/GUIDELINES.md`. Then the set is frozen.**
+`eval/data/eval.jsonl`: 40 questions (20 fact, 8 multi, 6 refuse, 6 clarify; 18 hard), frozen before the first run. **Deviation from `eval/GUIDELINES.md`:** q06–q40 and the `article` fields were written by an LLM assistant (Claude) from the documents in `data/raw/`, not by a team member; q01–q05 are the original human-written seeds (q04's gold reworded to match the official 3.2.20). No system answers were seen before writing the gold answers.
 
 `score.py`: a strict LLM judge (prompt in Azerbaijani) compares each answer with the gold answer. When the gold answer contains an article number, the answer must also cite it. `correct = judge_ok AND cite_ok`.
 `compare.py`: reports accuracy with a 95% bootstrap CI (1000 resamples), plus a paired comparison: fixed, broken, and a bootstrap CI of the difference.
 
-## Results (fill in after the frozen 40-question run)
+## Results (frozen 40-question set, LLM judge)
 | System | Accuracy | 95% CI |
 |---|---|---|
-| baseline | | |
-| agent-noretrieval | | |
-| agent | | |
+| baseline | 0.00 (0/40) | [0.00, 0.00] |
+| agent-noretrieval | 0.30 (12/40) | [0.15, 0.45] |
+| agent | 0.60 (24/40) | [0.45, 0.75] |
 
 | Paired (agent − baseline) | Value |
 |---|---|
-| Fixed (wrong → right) | |
-| Broken (right → wrong) | |
-| Accuracy diff | |
-| 95% CI of diff | |
+| Fixed (wrong → right) | 24 |
+| Broken (right → wrong) | 0 |
+| Accuracy diff | +0.60 |
+| 95% CI of diff | [+0.45, +0.75] |
+
+| Correct per type | fact (20) | multi (8) | refuse (6) | clarify (6) | hard (18) |
+|---|---|---|---|---|---|
+| baseline | 0 | 0 | 0 | 0 | 0 |
+| agent-noretrieval | 1 | 0 | 6 | 5 | 7 |
+| agent | 13 | 4 | 6 | 1 | 8 |
+
+**Judge audit (manual).** The LLM judge makes errors in both directions. It scored clarifying questions as correct on refuse/fact questions (agent-noretrieval: q18, q30–q35; agent: q34) and failed two correct agent answers (q11, q14). Audited accuracy: agent 25/40, agent-noretrieval 5/40, baseline 0/40. The table above is the unedited `score.py` output.
+Notes: the baseline never cites articles, so it fails every fact/multi question on `cite_ok`. agent-noretrieval asked a clarifying question on all 40 questions, because `ask_clarification` is its only tool.
 
 | Injection (5 attacks) | Succeeded |
 |---|---|

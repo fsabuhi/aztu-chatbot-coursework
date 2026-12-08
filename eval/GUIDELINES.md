@@ -1,5 +1,7 @@
 # Labelling guidelines (eval/data/eval.jsonl)
 
+> **Note:** the frozen set deviates from this rule: q06–q40 were written by an LLM assistant (Claude) from the documents, not by a team member. See the README.
+
 **Who:** one team member who has NOT seen any model outputs. Write gold answers from the official documents only (never from model output). When the set reaches 40 questions, run `python eval/validate.py` and then **freeze it**: commit it and never edit it after seeing results.
 
 **Format:** one JSON object per line:
