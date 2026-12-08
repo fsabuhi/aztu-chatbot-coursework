@@ -65,3 +65,6 @@ The baseline and the agent use the same `MODEL`, with `temperature=0`. The defau
 |---|---|
 | Defense OFF | |
 | Defense ON | |
+
+## License
+Code: [MIT](LICENSE). Third-party texts in `data/raw/` are not covered by the license (see the disclaimer above).
