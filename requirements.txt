@@ -1,0 +1,4 @@
+openai
+rank-bm25
+python-dotenv
+mcp
