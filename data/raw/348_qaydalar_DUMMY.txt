@@ -1,8 +1,0 @@
-# 348 saylı Qaydalar
-3.2.1. [DUMMY — RƏSMİ MƏTN DEYİL, yalnız pipeline testi üçün. Rəsmi mətnlə əvəz edin.] Tələbələr təhsil proqramını kredit sistemi əsasında mənimsəyirlər.
-3.2.2. [DUMMY] Tam iş yükü ilə təhsil alan tələbə bir semestrdə 30 kredit həcmində fənlər götürür.
-3.2.3. [DUMMY] Qismən iş yükü ilə təhsil alan tələbə bir semestrdə 30 kreditdən az fənn götürə bilər.
-3.2.5. [DUMMY] Əlavə fənlər daxil olmaqla tələbənin bir semestrdə götürdüyü kreditlərin həcmi 40 krediti keçə bilməz.
-3.2.20. [DUMMY] Üzrlü səbəbdən (xəstəlik və s.) imtahana gəlməyən tələbəyə növbəti semestrin başlanmasına qədər bir dəfə imtahan vermək imkanı yaradılır.
-3.2.23. [DUMMY] Tələbənin dərsdə iştirakı məcburidir; buraxılmış saatlar jurnalda qeyd olunur.
-3.4.3. [DUMMY] Yay semestrində tələbə ən çoxu 10 kredit həcmində fənn götürə bilər.

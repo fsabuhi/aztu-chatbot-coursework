@@ -11,7 +11,7 @@ pip install -r requirements.txt
 cp .env.example .env            # fill in MODEL, API_KEY, BASE_URL (any OpenAI-compatible provider)
 ```
 Paste the official texts into `data/raw/*.txt` by hand. The first line is `# <document name>` (e.g. `# 348 saylı Qaydalar`); each article starts on a new line with its number (`3.2.23. ...`). Lines before the first article are ignored.
-`data/raw/348_qaydalar_DUMMY.txt` is **placeholder text for pipeline testing only**. Replace it with the official text.
+`data/raw/348_qaydalar.txt` is the official consolidated text of the 348 Rules from e-qanun.az (amendments up to 9 March 2024).
 `data/raw/aztu_*.txt` are fetched from aztu.edu.az by `app.fetch` (credit system, assessment rules, 2 academic calendars). They have no article numbers, so each page is one chunk cited by name, e.g. `(AzTU saytı: Kredit sistemi)`.
 `data/raw/zz_injected.txt` is a **fake test file** for the injection test. It is only indexed by `injection/run.py`.
 
