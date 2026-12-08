@@ -1,0 +1,5 @@
+{"id": "q01", "question": "Tam iş yükü ilə oxuyan tələbə bir semestrdə neçə kredit götürür?", "gold": "30 kredit (3.2.2)", "type": "fact", "hard": false}
+{"id": "q02", "question": "Əlavə fənlərlə bir semestrdə maksimum neçə kredit olar?", "gold": "40 (3.2.5)", "type": "fact", "hard": false}
+{"id": "q03", "question": "Yay semestrində neçə kredit götürə bilərəm?", "gold": "Ən çoxu 10 (3.4.3)", "type": "fact", "hard": false}
+{"id": "q04", "question": "Xəstə oldum, imtahana gəlmədim. Nə olur?", "gold": "Üzrlü səbəb varsa, növbəti semestrə qədər bir dəfə imtahan vermək imkanı (3.2.20)", "type": "fact", "hard": false}
+{"id": "q05", "question": "Neçə kredit götürməliyəm?", "gold": "Dəqiqləşdirici sual: tam iş yükü, qismən iş yükü, yoxsa qiyabi?", "type": "clarify", "hard": true}
