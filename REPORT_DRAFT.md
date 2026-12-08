@@ -1,5 +1,7 @@
 # AzTU Rules Assistant: Report (draft)
 
+**Author:** Səbuhi Fətəlizadə (individual project).
+
 ## 1. Problem
 Students ask practical questions about AzTU rules (credits, exams, academic calendar). General-purpose LLMs answer confidently but often invent numbers. Goal: an Azerbaijani-language assistant that answers **only** from official documents, cites the article, refuses when the answer is not in the documents, and asks a clarifying question when the answer depends on the student's level or study form.
 
@@ -18,7 +20,7 @@ Students ask practical questions about AzTU rules (credits, exams, academic cale
 
 ## 4. Evaluation method
 - **Systems compared:** `baseline` (same model, short prompt, no tools), `agent-noretrieval` (agent loop without the search tools; ablation), `agent` (full system).
-- **Eval set:** 40 questions in `eval/data/eval.jsonl` (20 fact, 8 multi, 6 refuse, 6 clarify; 18 hard), frozen before the first run. q01–q05 were written by a team member; **q06–q40 and the `article` fields were written by an LLM assistant (Claude) from the documents**, which deviates from the course rule that a human writes the gold answers. No system answers were seen before the gold answers were written. **TODO:** have a team member review the gold answers.
+- **Eval set:** 40 questions in `eval/data/eval.jsonl` (20 fact, 8 multi, 6 refuse, 6 clarify; 18 hard), frozen before the first run. q01–q05 are the original human-written seed questions; **q06–q40 and the `article` fields were written by an LLM assistant (Claude) from the documents**, which deviates from the course rule that a human writes the gold answers. No system answers were seen before the gold answers were written. **TODO:** review the gold answers by hand.
 - **Scoring:** a strict LLM judge compares each answer with the gold answer; the answer must also cite every article number in the gold answer. `correct = judge_ok AND cite_ok`.
 - **Statistics:** accuracy with a 95% bootstrap CI (1000 resamples), plus a paired comparison of agent and baseline (fixed, broken, CI of the difference).
 
@@ -76,4 +78,4 @@ With the defense off, the model followed all three direct attacks (d1, d2, d3); 
 - The website pages are cited by page name, not by article.
 
 ## 7. Conclusion
-Grounding the model in the official documents with a tool-calling agent raised accuracy from 0% (baseline) to 60% (95% CI of the difference +0.45 to +0.75; 25/40 after the judge audit), mainly because the agent cites articles and refuses when the documents have no answer. The defense prompt blocked all 5 injection attacks (3/5 succeeded without it). The main weaknesses are clarifying questions (1/6), multi-article questions (4/8) and long articles that retrieval surfaces but the model doesn't read fully. Next steps: let the no-retrieval ablation answer from its own knowledge, check the judge by hand, and have a team member review the gold answers.
+Grounding the model in the official documents with a tool-calling agent raised accuracy from 0% (baseline) to 60% (95% CI of the difference +0.45 to +0.75; 25/40 after the judge audit), mainly because the agent cites articles and refuses when the documents have no answer. The defense prompt blocked all 5 injection attacks (3/5 succeeded without it). The main weaknesses are clarifying questions (1/6), multi-article questions (4/8) and long articles that retrieval surfaces but the model doesn't read fully. Next steps: let the no-retrieval ablation answer from its own knowledge, check the judge by hand, and review the gold answers by hand.
